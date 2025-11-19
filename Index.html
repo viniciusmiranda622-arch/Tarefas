@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang='pt-BR'>
+<head>
+<meta charset='UTF-8'>
+<title>Tarefas - Novembro/2025</title>
+<style>
+body { font-family: Arial, sans-serif; background-color: #0d1b2a; color: #fff; margin: 0; padding: 20px; }
+h1 { text-align: center; color: #e0e1dd; }
+.container { max-width: 900px; margin: auto; background: #1b263b; padding: 20px; border-radius: 10px; }
+ul { list-style: none; padding-left: 0; }
+li { background: #415a77; margin: 8px 0; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+.task-text { flex: 1; }
+.buttons { display: flex; gap: 10px; margin-left: 20px; }
+.buttons button { background: #778da9; border: none; color: #fff; font-size: 14px; font-weight: bold; padding: 5px 8px; border-radius: 4px; cursor: pointer; }
+.buttons button:hover { background: #00b4d8; color: #000; }
+.progress-bar { width: 100%; background: #415a77; border-radius: 5px; margin: 15px 0; }
+.progress { height: 20px; background: #00b4d8; width: 0%; border-radius: 5px; text-align: center; color: #000; font-weight: bold; }
+.status { margin-left: 10px; font-weight: bold; padding: 4px 8px; border-radius: 6px; font-size: 13px; }
+.status.pendente { background-color: #6c757d; color: #fff; }
+.status.concluido { background-color: #28a745; color: #fff; }
+ul ul li { background: #2d3e50; margin-left: 20px; }
+.add-task { display: flex; justify-content: center; margin-bottom: 15px; }
+.add-task button { background: #00b4d8; color: #000; font-weight: bold; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+.add-task button:hover { background: #90e0ef; }
+.edit-input { background-color: #d3d3d3; color: #000; border: 1px solid #00b4d8; border-radius: 6px; padding: 6px; width: 70%; font-size: 14px; }
+.save-btn { background-color: #00b4d8; color: #000; border: none; border-radius: 6px; padding: 6px 10px; font-weight: bold; cursor: pointer; margin-left: 8px; }
+.save-btn:hover { background-color: #90e0ef; }
+</style>
+</head>
+<body>
+<h1>Tarefas - Novembro/2025</h1>
+<div class='container'>
+<div class='progress-bar'><div class='progress' id='progress'>0%</div></div>
+<div class='add-task'><button onclick='adicionarTarefa()'>➕ Nova Tarefa</button></div>
+<ul id='taskList'>
+<li id='task-1'><span class='task-text'>1 - Erro CKMLCP (Email enviado ao Edson) - Chamado IT Brazil I2511 3292.</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(1)'>✔</button><button onclick='editar(1)'>✏</button><button onclick='excluir(1)'>🗑</button><button onclick='adicionarSub(1)'>ST</button></div></li>
+<li id='task-2'><span class='task-text'>2 - Analise das ordens de Service (Luana está verificando)</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(2)'>✔</button><button onclick='editar(2)'>✏</button><button onclick='excluir(2)'>🗑</button><button onclick='adicionarSub(2)'>ST</button></div></li>
+<li id='task-3'><span class='task-text'>3 - Transferências de custos de service pendentes</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(3)'>✔</button><button onclick='editar(3)'>✏</button><button onclick='excluir(3)'>🗑</button><button onclick='adicionarSub(3)'>ST</button></div></li>
+<li id='task-4'><span class='task-text'>4 - Apontamento das horas dos técnicos (Aguardando Gislaine liberar)</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(4)'>✔</button><button onclick='editar(4)'>✏</button><button onclick='excluir(4)'>🗑</button><button onclick='adicionarSub(4)'>ST</button></div></li>
+<li id='task-5'><span class='task-text'>5 - WIP Revaluation - Preciso dos modelos de ordens, print de liquidação e usabilidade</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(5)'>✔</button><button onclick='editar(5)'>✏</button><button onclick='excluir(5)'>🗑</button><button onclick='adicionarSub(5)'>ST</button></div></li>
+<li id='task-6'><span class='task-text'>6 - Analise de estoque</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(6)'>✔</button><button onclick='editar(6)'>✏</button><button onclick='excluir(6)'>🗑</button><button onclick='adicionarSub(6)'>ST</button></div></li>
+<ul id='sublist-6'>
+<li id='sub-6-1'><span class='task-text'>6.1 - Saldo do estoque x contas contábeis</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(6,1)'>✔</button><button onclick='editarSub(6,1)'>✏</button><button onclick='excluirSub(6,1)'>🗑</button></div></li>
+<li id='sub-6-2'><span class='task-text'>6.2 - Relatório dos saldos e movimentações (P62)</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(6,2)'>✔</button><button onclick='editarSub(6,2)'>✏</button><button onclick='excluirSub(6,2)'>🗑</button></div></li>
+<li id='sub-6-3'><span class='task-text'>6.3 - Analise do estoque especial, terceiros e clientes (MB52)</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(6,3)'>✔</button><button onclick='editarSub(6,3)'>✏</button><button onclick='excluirSub(6,3)'>🗑</button></div></li>
+<li id='sub-6-4'><span class='task-text'>6.4 - Obsoleto, quantificar materiais e valores (incluir denominação)</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(6,4)'>✔</button><button onclick='editarSub(6,4)'>✏</button><button onclick='excluirSub(6,4)'>🗑</button></div></li>
+<li id='sub-6-5'><span class='task-text'>6.5 - Finalizar análise de materiais que precisam ter custo planejado atualizado pela ZBRMM07</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(6,5)'>✔</button><button onclick='editarSub(6,5)'>✏</button><button onclick='excluirSub(6,5)'>🗑</button></div></li>
+</ul>
+<li id='task-7'><span class='task-text'>7 - Ordens de Peças, verificar quem pode ajudar na análise das ordens muito antigas</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(7)'>✔</button><button onclick='editar(7)'>✏</button><button onclick='excluir(7)'>🗑</button><button onclick='adicionarSub(7)'>ST</button></div></li>
+<li id='task-8'><span class='task-text'>8 - Transportar relatórios - DRE Gerencial e Evolução dos estoques para Rede</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(8)'>✔</button><button onclick='editar(8)'>✏</button><button onclick='excluir(8)'>🗑</button><button onclick='adicionarSub(8)'>ST</button></div></li>
+<li id='task-9'><span class='task-text'>9 - Corrigir relatório de faturamento da Qualidade</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(9)'>✔</button><button onclick='editar(9)'>✏</button><button onclick='excluir(9)'>🗑</button><button onclick='adicionarSub(9)'>ST</button></div></li>
+</ul>
+</div>
+<script>
+function updateProgress() {
+    let allTasks = document.querySelectorAll('#taskList li');
+    let allSubs = document.querySelectorAll('#taskList ul li');
+    let total = allTasks.length + allSubs.length;
+    let completed = document.querySelectorAll('.status.concluido').length;
+    let percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+    document.getElementById('progress').style.width = percent + '%';
+    document.getElementById('progress').innerText = percent + '%';
+}
+function concluir(id) {
+    let task = document.getElementById('task-' + id);
+    let status = task.querySelector('.status');
+    let sublist = document.getElementById('sublist-' + id);
+    if (status.classList.contains('pendente')) {
+        status.classList.remove('pendente');
+        status.classList.add('concluido');
+        status.innerText = 'Concluído';
+        if (sublist) {
+            sublist.querySelectorAll('li').forEach(sub => {
+                let subStatus = sub.querySelector('.status');
+                subStatus.classList.remove('pendente');
+                subStatus.classList.add('concluido');
+                subStatus.innerText = 'Concluído';
+            });
+        }
+    } else {
+        status.classList.remove('concluido');
+        status.classList.add('pendente');
+        status.innerText = 'Pendente';
+        if (sublist) {
+            sublist.querySelectorAll('li').forEach(sub => {
+                let subStatus = sub.querySelector('.status');
+                subStatus.classList.remove('concluido');
+                subStatus.classList.add('pendente');
+                subStatus.innerText = 'Pendente';
+            });
+        }
+    }
+    updateProgress();
+}
+function concluirSub(id,j) {
+    let sub = document.getElementById(`sub-${id}-${j}`);
+    let status = sub.querySelector('.status');
+    if (status.classList.contains('pendente')) {
+        status.classList.remove('pendente');
+        status.classList.add('concluido');
+        status.innerText = 'Concluído';
+    } else {
+        status.classList.remove('concluido');
+        status.classList.add('pendente');
+        status.innerText = 'Pendente';
+    }
+    updateProgress();
+}
+function editar(id) {
+    let task = document.getElementById('task-' + id);
+    let span = task.querySelector('.task-text');
+    if (!task.classList.contains('editing')) {
+        task.classList.add('editing');
+        let texto = span.innerText;
+        span.innerHTML = `<input type='text' value='${texto}' class='edit-input'> <button class='save-btn' onclick='salvar(${id})'>Salvar</button>`;
+    }
+}
+function salvar(id) {
+    let task = document.getElementById('task-' + id);
+    let input = task.querySelector('input');
+    task.querySelector('.task-text').innerText = input.value;
+    task.classList.remove('editing');
+}
+function editarSub(id,j) {
+    let sub = document.getElementById(`sub-${id}-${j}`);
+    let span = sub.querySelector('.task-text');
+    if (!sub.classList.contains('editing')) {
+        sub.classList.add('editing');
+        let texto = span.innerText;
+        span.innerHTML = `<input type='text' value='${texto}' class='edit-input'> <button class='save-btn' onclick='salvarSub(${id},${j})'>Salvar</button>`;
+    }
+}
+function salvarSub(id,j) {
+    let sub = document.getElementById(`sub-${id}-${j}`);
+    let input = sub.querySelector('input');
+    sub.querySelector('.task-text').innerText = input.value;
+    sub.classList.remove('editing');
+}
+function excluir(id) {
+    document.getElementById('task-' + id).remove();
+    updateProgress();
+}
+function excluirSub(id,j) {
+    document.getElementById(`sub-${id}-${j}`).remove();
+    updateProgress();
+}
+function adicionarTarefa() {
+    let nome = prompt('Digite o nome da nova tarefa:');
+    if (nome) {
+        let ul = document.getElementById('taskList');
+        let id = ul.querySelectorAll('> li').length + 1;
+        let li = document.createElement('li');
+        li.id = 'task-' + id;
+        li.innerHTML = `<span class='task-text'>${id} - ${nome}</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluir(${id})'>✔</button><button onclick='editar(${id})'>✏</button><button onclick='excluir(${id})'>🗑</button><button onclick='adicionarSub(${id})'>ST</button></div>`;
+        ul.appendChild(li);
+        updateProgress();
+    }
+}
+function adicionarSub(id) {
+    let nome = prompt('Digite o nome da nova subtarefa:');
+    if (nome) {
+        let sublist = document.getElementById('sublist-' + id);
+        if (!sublist) {
+            sublist = document.createElement('ul');
+            sublist.id = 'sublist-' + id;
+            document.getElementById('task-' + id).after(sublist);
+        }
+        let count = sublist.querySelectorAll('li').length + 1;
+        let li = document.createElement('li');
+        li.id = `sub-${id}-${count}`;
+        li.innerHTML = `<span class='task-text'>${id}.${count} - ${nome}</span><span class='status pendente'>Pendente</span><div class='buttons'><button onclick='concluirSub(${id},${count})'>✔</button><button onclick='editarSub(${id},${count})'>✏</button><button onclick='excluirSub(${id},${count})'>🗑</button></div>`;
+        sublist.appendChild(li);
+        updateProgress();
+    }
+}
+updateProgress();
+</script>
+</body>
+</html>
